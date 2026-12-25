@@ -31,3 +31,10 @@ Fot Architecture Diagram, would i do it in excalidraw or in draw.io? And I need 
 Is this the only way or could there be others? Regarding architecture
 
 **Outcome:** It showed me the advantages of various possible architectures: MVC (with a Controller-Service-Repository pattern), Vertical Slice Architecture (VSA), Clean Architecture, Hexagonal Architecture, and Microservices. I ruled out Microservices and Clean Architecture quite early on, the former because it would entail a significant amount of work and require deploying many more environments; the latter primarily due to the extensive dependency injection required and the need for strictly typed business logic from the very start, which would also be time-consuming (though not a bad approach in itself). Ultimately, I settled on VSA, partly because I am already familiar with it and have worked with it before, but also because it is highly effective at separating responsibilities throughout the application. This makes it very easy to identify errors within a specific module and resolve them quickly. Furthermore, it serves as a solid foundation for transitioning to a microservices architecture later on, should the need to scale arise.
+
+### CI pipeline
+
+**Prompt:**
+I think I should set up the CI pipeline now, right? If so, send me the pipeline and also add this to the PROMPTS section, in a structured format. Otherwise, just let me know if I shouldn't, and we’ll wait a bit longer.
+
+**Outcome:** The assistant recommended adding a minimal CI pipeline at this stage and created `.github/workflows/ci.yml`, with one job that builds the .NET backend and another that builds and tests the Angular frontend on every push and pull request to `main`. Deployment and backend tests are left for later.
