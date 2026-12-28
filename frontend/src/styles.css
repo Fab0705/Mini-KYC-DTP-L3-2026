@@ -1,3 +1,57 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* Colors taken from the Figma mockup. */
+@theme {
+  --color-page: #f4f6f9;
+  --color-surface: #fafcfe;
+  --color-line: #e3e8ef;
+  --color-field: #d6dde6;
+  --color-dropzone: #c3cfdd;
+  --color-ink: #1f2d3d;
+  --color-muted: #66758a;
+  --color-brand: #0a85c4;
+  --color-brand-dark: #0b5a85;
+  --color-brand-tint: #e3f1fa;
+  --color-accent: #f5a800;
+  --color-disabled: #b9cbd8;
+  --color-warning: #8a6100;
+  --color-warning-tint: #fff3d6;
+  --color-success: #17804a;
+  --color-success-tint: #e2f6ea;
+  --color-danger: #b42323;
+  --color-danger-tint: #fde7e7;
+  --color-danger-surface: #fdf3f3;
+  --color-danger-line: #f3bcbc;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-page font-sans text-ink;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[10px] border border-line bg-white p-[18px];
+  }
+
+  .card-title {
+    @apply text-[15px] font-bold text-brand-dark;
+  }
+
+  .placeholder {
+    @apply flex min-h-[260px] grow flex-col items-center justify-center gap-2 text-center text-[13px] text-muted;
+  }
+
+  .row {
+    @apply flex justify-between gap-3 border-b border-line py-2 text-[13px];
+
+    dt {
+      @apply text-muted;
+    }
+
+    dd {
+      @apply min-w-0 text-right font-semibold break-words;
+    }
+  }
+}
