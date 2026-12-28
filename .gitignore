@@ -488,3 +488,7 @@ $RECYCLE.BIN/
 
 .env
 !.env.example
+
+# Python virtual environments
+venv/
+.venv/

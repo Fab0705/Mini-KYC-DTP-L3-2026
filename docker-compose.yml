@@ -1,0 +1,40 @@
+name: minikyc
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: minikyc
+      MYSQL_USER: minikyc
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    ports:
+      # Reachable from this machine only.
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      # These scripts run once, when the data volume is first created.
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  ocr:
+    build: ./ocr-service
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Keeps the downloaded OCR models between restarts.
+      - ocr-models:/home/app/.paddlex
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/docs')"]
+      interval: 10s
+      timeout: 5s
+      start_period: 180s
+      retries: 6
+
+volumes:
+  db-data:
+  ocr-models:
