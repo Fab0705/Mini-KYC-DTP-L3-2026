@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="MiniKYC.Api.Tests/MiniKYC.Api.Tests.csproj" Id="7b7543c3-b7c5-4e65-89c3-371fc7c710c4" />
   <Project Path="MiniKYC.Api/MiniKYC.Api.csproj" />
 </Solution>
